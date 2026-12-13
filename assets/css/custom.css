@@ -1,0 +1,172 @@
+/* MKR MEDIA LTD - small additions to Tailwind */
+
+html {
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Visible keyboard focus */
+:focus-visible {
+  outline: 3px solid #E4572E;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: #111827;
+  color: #F7F5F2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Hero background */
+.hero {
+  background-color: #1F2A44;
+  background-image:
+    radial-gradient(circle at 85% 20%, rgba(228, 87, 46, 0.22), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba(247, 245, 242, 0.06), transparent 40%),
+    linear-gradient(160deg, #1F2A44 0%, #172036 60%, #111827 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(247, 245, 242, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 245, 242, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 85%);
+  pointer-events: none;
+}
+
+/* Legal dialogs */
+.legal-dialog {
+  width: min(42rem, calc(100% - 2rem));
+  max-height: min(85vh, 52rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: #ffffff;
+  color: #111827;
+  box-shadow: 0 25px 60px rgba(17, 24, 39, 0.35);
+  overflow-y: auto;
+}
+
+.legal-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.7);
+}
+
+html.dialog-open {
+  overflow: hidden;
+}
+
+.legal-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.1);
+  background: #ffffff;
+}
+
+.legal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  color: #1F2A44;
+  background: transparent;
+  cursor: pointer;
+}
+
+.legal-close:hover {
+  background: rgba(31, 42, 68, 0.08);
+}
+
+.legal-content {
+  padding: 1.25rem 1.5rem 2rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: rgba(17, 24, 39, 0.85);
+}
+
+.legal-content h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.4rem;
+  font-family: Sora, ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1F2A44;
+}
+
+.legal-content p + p,
+.legal-content ul + p,
+.legal-content p + ul {
+  margin-top: 0.6rem;
+}
+
+.legal-content ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-content a {
+  color: #B83D1A;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.legal-updated {
+  font-size: 0.85rem;
+  color: rgba(17, 24, 39, 0.65);
+}
+
+@media (min-width: 640px) {
+  .legal-header {
+    padding: 1.5rem 2rem;
+  }
+
+  .legal-content {
+    padding: 1.5rem 2rem 2.5rem;
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
